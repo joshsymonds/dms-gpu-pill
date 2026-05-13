@@ -1,0 +1,13 @@
+{
+	"id": "gpuPill",
+	"name": "NVIDIA GPU",
+	"component": "GpuWidget.qml",
+	"capabilities": ["dankbar-widget"],
+	"category": "monitoring",
+	"repo": "https://github.com/joshsymonds/dms-gpu-pill",
+	"author": "Josh Symonds",
+	"description": "NVIDIA GPU utilization and VRAM usage in a DMS bar pill. Reads nvidia-smi for util %, VRAM used/total, and temperature; vertical pill shows util % over VRAM %.",
+	"dependencies": ["nvidia-smi"],
+	"compositors": ["any"],
+	"distro": ["any"]
+}
