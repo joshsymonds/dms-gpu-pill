@@ -35,10 +35,16 @@ PluginComponent {
     property bool haveData: false
 
     // ── Helpers ───────────────────────────────────────────────────────
-    function _vramPct() {
-        if (vramTotalMB <= 0)
-            return 0;
-        return Math.round((vramUsedMB / vramTotalMB) * 100);
+    // VRAM shown as absolute GB so it's distinguishable at a glance from
+    // the util percentage above it (different unit = self-explanatory).
+    // One decimal for sub-10GB readings, no decimal at >=10GB to stay
+    // within the pill's 4-char width budget. Examples: "0.5G", "1.9G",
+    // "9.9G", "12G", "16G".
+    function _formatVramGB(mb) {
+        const gb = mb / 1024;
+        if (gb < 10)
+            return gb.toFixed(1) + "G";
+        return Math.round(gb) + "G";
     }
 
     // ── Poll ──────────────────────────────────────────────────────────
@@ -119,7 +125,7 @@ PluginComponent {
             }
 
             StyledText {
-                text: root.haveData ? root._vramPct() + "%" : "--"
+                text: root.haveData ? root._formatVramGB(root.vramUsedMB) : "--"
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.widgetTextColor
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -149,7 +155,7 @@ PluginComponent {
             }
 
             StyledText {
-                text: root.haveData ? root._vramPct() + "% VRAM" : ""
+                text: root.haveData ? root._formatVramGB(root.vramUsedMB) + " VRAM" : ""
                 font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig ? root.barConfig.fontScale : 1.0, root.barConfig ? root.barConfig.maximizeWidgetText : false)
                 color: Theme.widgetTextColor
                 anchors.verticalCenter: parent.verticalCenter

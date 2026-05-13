@@ -16,13 +16,17 @@ Vertical bar (default DMS):
 ```
 🪧       ← developer_board (the "this is a graphics card" icon)
 42%      ← GPU utilization
-75%      ← VRAM usage as % of total
+1.9G     ← VRAM used (absolute GB)
 ```
+
+The two values use different units (`%` vs `G`) so each one is self-
+explanatory at a glance — no need to remember "top is utilization,
+bottom is VRAM."
 
 Horizontal bar:
 
 ```
-🪧  42% GPU  75% VRAM
+🪧  42% GPU  1.9G VRAM
 ```
 
 The pill inherits its sizing, colors, and theme from DMS's standard
